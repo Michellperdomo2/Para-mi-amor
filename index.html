@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra Navidad · 18 meses</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<!-- Nieve (canvas) y guirnalda de luces superior -->
+<canvas id="nieve" aria-hidden="true"></canvas>
+<div id="guirnalda" class="guirnalda" aria-hidden="true"></div>
+
+<!-- 1. PANTALLA DE BIENVENIDA -->
+<section id="bienvenida" class="pantalla">
+  <p class="titulo-intro">Esta Navidad tiene algo más especial…<br>celebramos 1 año y 6 meses de nuestra historia. ❤️</p>
+  <button id="btnEntrar" class="btn">Abrir nuestro regalo</button>
+</section>
+
+<!-- 2. CONTENIDO PRINCIPAL -->
+<main id="principal" hidden>
+  <header class="cabecera">
+    <h1>Nuestro pequeño mundo navideño</h1>
+    <p>Dieciocho meses de recuerdos, convertidos en árbol</p>
+  </header>
+
+  <!-- Escena: recuerdos a la izquierda, árbol al centro, recuerdos a la derecha -->
+  <div class="escena">
+    <aside id="recuerdosIzq" class="recuerdos" aria-label="Nuestros recuerdos"></aside>
+
+    <!-- Árbol de fotos (se genera desde js/script.js) -->
+    <section class="arbol-zona">
+      <div class="estrella" aria-hidden="true">★</div>
+      <div id="arbol" class="arbol"></div>
+      <div class="tronco" aria-hidden="true"></div>
+      <div id="regalos" class="regalos"></div>
+      <p class="pista">Toca cada regalo para abrirlo, y cada recuerdo para leerlo</p>
+    </section>
+
+    <aside id="recuerdosDer" class="recuerdos" aria-label="Más recuerdos"></aside>
+  </div>
+
+  <div class="centro"><button id="btnFinal" class="btn">Leer el mensaje final ❤️</button></div>
+</main>
+
+<!-- Reproductor de música -->
+<div id="reproductor" class="reproductor" hidden>
+  <button id="btnPlay" aria-label="Reproducir o pausar">▶</button>
+  <input id="volumen" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volumen">
+  <span id="estadoMusica">Nuestra canción</span>
+</div>
+<audio id="audio" src="musica/cancion.mp3" loop preload="auto"></audio>
+
+<!-- Carta (ventana emergente) -->
+<div id="modalCarta" class="modal" hidden>
+  <article class="carta">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <p class="corazones" aria-hidden="true">♥ ♥ ♥</p>
+    <h3 id="cartaTitulo"></h3>
+    <div id="cartaTexto"></div>
+    <p class="firma">Con todo mi amor ❤️</p>
+  </article>
+</div>
+
+<!-- Visor de fotos del árbol -->
+<div id="modalVisor" class="modal" hidden>
+  <figure class="visor">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <img id="visorImg" alt="">
+    <figcaption id="visorTexto"></figcaption>
+  </figure>
+</div>
+
+<!-- Mensaje final -->
+<div id="modalFinal" class="modal final" hidden>
+  <div class="final-caja">
+    <div class="corazon" aria-hidden="true">❤</div>
+    <p>Gracias por ser parte de mi historia, por cada sonrisa, cada momento y cada recuerdo que hemos compartido juntos, espero que dios siga bendiciéndonos siempre. y logremos muchos más de lo que tenemos en nuestros planes, te amo. contigo quiero contruir todo lo que he soñado.</p>
+    <button class="btn" data-cerrar>Volver a nuestro árbol</button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

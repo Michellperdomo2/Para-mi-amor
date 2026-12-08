@@ -1,0 +1,24 @@
+NUESTRA NAVIDAD · 18 MESES — cómo personalizarla
+================================================
+Abrir: doble clic en index.html (funciona sin internet).
+
+FOTOS (carpeta fotos/)
+- Árbol: arbol-01.jpg, arbol-02.jpg ... arbol-10.jpg
+  (arbol-01 es la punta; luego filas de 2, 3 y 4).
+  ¿Más o menos fotos? Cambia FOTOS_ARBOL al inicio de js/script.js.
+- Recuerdos: recuerdo-01.jpg ... recuerdo-04.jpg
+- Mientras falte una foto, su marco muestra el nombre del archivo esperado.
+- Usa .jpg de unos 800 px de ancho (menos de 300 KB) para que cargue rápido.
+  Las fotos del árbol se recortan en cuadrado: centra bien las caras.
+
+MÚSICA (carpeta musica/)
+- Pon tu canción con el nombre cancion.mp3. Empieza al pulsar "Abrir nuestro regalo".
+
+CARTAS Y RECUERDOS
+- Abre js/script.js. Arriba, en "EDITA AQUÍ":
+  CARTAS: cambia cada texto entre comillas invertidas ` `. Línea en blanco = nuevo párrafo.
+  RECUERDOS: cambia foto, fecha (puede quedar ""), titulo y texto.
+- Mensaje de bienvenida y final: en index.html.
+
+Al abrir los 6 regalos aparece el mensaje final con nieve intensa
+(también con el botón "Leer el mensaje final").

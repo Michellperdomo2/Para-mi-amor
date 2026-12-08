@@ -1,0 +1,126 @@
+/* ===== Paleta: rojo vino, verde pino, dorado, blanco nieve, rosa ===== */
+:root{--vino:#7a1f2b;--pino:#1f4d3a;--oro:#d8b45a;--nieve:#fbf8f1;--rosa:#f2b8c6;--noche:#0a1322;--escala:1}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;color:var(--nieve);font-family:Georgia,"Palatino Linotype",serif;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 0,#1c2c4d,var(--noche) 65%) fixed}
+/* Cielo estrellado */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;
+  background:radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#fff6d8,transparent),
+  radial-gradient(1px 1px at 210px 160px,#fff,transparent),radial-gradient(1.4px 1.4px at 80px 190px,#fff,transparent);
+  background-size:240px 220px;animation:titilar 5s ease-in-out infinite alternate}
+@keyframes titilar{to{opacity:.35}}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:8}
+
+/* Guirnalda de luces */
+.guirnalda{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;padding-top:6px;z-index:9;pointer-events:none}
+.luz{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:parpadeo 1.8s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes parpadeo{to{opacity:.25;box-shadow:none}}
+
+/* Botón */
+.btn{font:inherit;font-size:1.05rem;color:var(--nieve);background:linear-gradient(var(--vino),#5c1520);border:1px solid var(--oro);
+  border-radius:40px;padding:.85rem 2rem;cursor:pointer;transition:box-shadow .3s,transform .3s}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 22px #d8b45a88;transform:translateY(-2px);outline:none}
+
+/* 1. Bienvenida */
+.pantalla{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;
+  padding:2rem;text-align:center;transition:opacity .9s,transform .9s}
+.pantalla.salir{opacity:0;transform:scale(1.08)}
+.titulo-intro{font-size:clamp(1.35rem,4.2vw,2.3rem);line-height:1.5;font-style:italic;max-width:24em;text-shadow:0 0 18px #d8b45a55}
+
+/* 2. Principal */
+main{position:relative;z-index:2;padding:3.5rem 1rem 6rem;animation:aparecer 1.2s ease}
+@keyframes aparecer{from{opacity:0;transform:translateY(20px)}}
+.cabecera{text-align:center;margin-bottom:1.5rem}
+.cabecera h1{color:var(--oro);font-weight:400;font-size:clamp(1.7rem,5vw,2.8rem)}
+.cabecera p{color:var(--rosa);font-style:italic;margin-top:.4rem}
+
+/* Árbol */
+.arbol-zona{display:flex;flex-direction:column;align-items:center}
+.estrella{font-size:4rem;color:var(--oro);line-height:1;text-shadow:0 0 18px var(--oro),0 0 40px #ffe7a0;animation:brillo 2.5s ease-in-out infinite alternate}
+@keyframes brillo{to{transform:scale(1.1);text-shadow:0 0 30px var(--oro),0 0 60px #ffe7a0}}
+/* Árbol: silueta de pino verde detrás, fotos colgadas como adornos */
+.arbol{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:2.2rem 0 1.4rem;
+  filter:drop-shadow(0 0 30px #1f4d3a99)}
+.arbol::before{content:"";position:absolute;z-index:-1;inset:0 -55px;
+  background:linear-gradient(170deg,#3a7d5f,#1f4d3a 55%,#143528);
+  clip-path:polygon(50% 0,63% 21%,57% 21%,74% 46%,66% 46%,86% 73%,77% 73%,100% 100%,0 100%,23% 73%,14% 73%,34% 46%,26% 46%,43% 21%,37% 21%)}
+.fila{display:flex;gap:.9rem;justify-content:center;align-items:flex-start}
+/* Adorno: hilo dorado + foto redonda, inclinado hacia el borde del árbol y meciéndose */
+.adorno{position:relative;padding-top:16px;transform-origin:50% 0;transform:rotate(var(--g));
+  animation:mecer 3.2s ease-in-out infinite alternate;animation-delay:var(--d)}
+.adorno::before{content:"";position:absolute;top:0;left:50%;width:2px;height:16px;margin-left:-1px;background:var(--oro)}
+.adorno::after{content:"";position:absolute;top:10px;left:50%;width:16px;height:9px;margin-left:-8px;border-radius:3px;background:linear-gradient(#f3d88a,var(--oro))}
+@keyframes mecer{from{transform:rotate(calc(var(--g) - 3deg))}to{transform:rotate(calc(var(--g) + 3deg))}}
+.fila-luces{display:flex;gap:1.4rem;justify-content:center}
+.fila-luces .luz{width:7px;height:7px}
+.foto{width:calc(var(--t) * var(--escala));aspect-ratio:1;padding:0;border-radius:50%;overflow:hidden;position:relative;cursor:pointer;
+  border:3px solid var(--oro);background:linear-gradient(135deg,var(--pino),#2e6b52);
+  box-shadow:0 0 0 3px var(--pino),0 10px 22px #0009,0 0 18px #d8b45a40;transition:transform .4s,box-shadow .4s}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.foto::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff30,transparent 45%);pointer-events:none}
+.foto:hover,.foto:focus-visible{transform:scale(1.12);z-index:2;outline:none;box-shadow:0 0 0 3px var(--vino),0 0 30px #d8b45a99}
+.vacia::after{content:attr(data-nombre);position:absolute;inset:0;display:grid;place-items:center;padding:.3rem;font-size:.62rem;color:var(--nieve);opacity:.75;text-align:center}
+.tronco{width:70px;height:46px;margin-top:.4rem;border-radius:4px;background:linear-gradient(90deg,#4a2a18,#6b3e22,#4a2a18);position:relative}
+.tronco::before{content:"";position:absolute;left:0;right:0;top:16px;height:8px;background:var(--oro)}
+
+/* Regalos */
+.regalos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;margin-top:1.2rem;max-width:760px}
+.regalo{font:inherit;color:var(--nieve);background:none;border:0;cursor:pointer;width:112px;display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding-top:1rem}
+.caja{width:78px;height:62px;position:relative;background:var(--papel);border-radius:5px;box-shadow:0 8px 16px #0008;transition:transform .35s}
+.caja::before,.tapa::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:var(--cinta)}
+.tapa{position:absolute;top:-15px;left:-5px;right:-5px;height:18px;border-radius:4px;background:var(--papel);filter:brightness(1.12);transition:transform .6s,opacity .6s}
+.tapa::after{content:"";position:absolute;left:50%;top:-13px;width:30px;height:15px;margin-left:-15px;border:4px solid var(--cinta);border-radius:50%}
+.regalo span{font-size:.8rem;line-height:1.3;text-align:center}
+.regalo:hover .caja,.regalo:focus-visible .caja{transform:translateY(-5px) rotate(-3deg)}
+.regalo:focus-visible{outline:1px dashed var(--oro);outline-offset:4px}
+.regalo.abriendo .tapa{transform:translateY(-34px) rotate(-20deg);opacity:0}
+.regalo.abierto span::after{content:" ✓";color:var(--oro)}
+.pista{margin-top:1rem;color:var(--rosa);font-style:italic;font-size:.9rem}
+
+/* Escena de tres columnas: recuerdos | árbol | recuerdos */
+.escena{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) minmax(150px,210px);gap:2rem;align-items:center;max-width:1300px;margin:0 auto}
+.recuerdos{display:flex;flex-direction:column;gap:2rem}
+/* Cada recuerdo, como una foto apoyada junto al árbol, levemente inclinada */
+.recuerdo:nth-child(odd){--r:-4deg}.recuerdo:nth-child(even){--r:3deg}
+#recuerdosDer .recuerdo:nth-child(odd){--r:4deg}#recuerdosDer .recuerdo:nth-child(even){--r:-3deg}
+.recuerdo{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#ffffff0d;border:1px solid #d8b45a40;border-radius:12px;padding:.6rem;transform:rotate(var(--r));box-shadow:0 12px 26px #0008;transition:transform .4s,border-color .4s}
+.recuerdo:hover,.recuerdo:focus-visible{transform:rotate(0) translateY(-4px);outline:none}
+.recuerdo .marco{aspect-ratio:4/3;border-radius:8px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--vino),#4b1220)}
+.recuerdo img{width:100%;height:100%;object-fit:cover;display:block}
+.recuerdo time{display:block;color:var(--oro);font-size:.8rem;margin-top:.6rem}
+.recuerdo h4{font-weight:400;margin-top:.2rem}
+.recuerdo p{max-height:0;overflow:hidden;opacity:0;font-size:.9rem;line-height:1.5;transition:max-height .5s,opacity .5s}
+.recuerdo.activa{transform:rotate(0) translateY(-6px) scale(1.06);z-index:3;position:relative;border-color:var(--oro)}
+.recuerdo.activa p{max-height:12em;opacity:1;margin-top:.4rem}
+.centro{text-align:center;margin-top:4rem}
+
+/* Ventanas emergentes */
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:#05091299;backdrop-filter:blur(4px)}
+.carta{position:relative;width:min(540px,100%);max-height:86vh;overflow:auto;padding:2.4rem 2rem;color:#3b2a1a;border-radius:6px;
+  background:radial-gradient(ellipse at center,#f6ecd4 55%,#e3cfa3);border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-10px;
+  box-shadow:0 20px 60px #000a;animation:abrirCarta .6s ease}
+@keyframes abrirCarta{from{opacity:0;transform:translateY(30px) scale(.92)}}
+.carta h3{color:var(--vino);font-size:1.5rem;font-weight:400;text-align:center;margin-bottom:1.2rem}
+.carta p{line-height:1.8;margin-bottom:1rem}
+.corazones{text-align:center;color:#d98aa0;letter-spacing:.4rem;margin-bottom:.5rem!important}
+.firma{text-align:right;font-style:italic;color:var(--vino)}
+.cerrar{position:absolute;top:.4rem;right:.7rem;font-size:1.8rem;background:none;border:0;color:inherit;cursor:pointer}
+.visor{position:relative;max-width:min(680px,100%);text-align:center;animation:abrirCarta .5s ease}
+.visor img{max-width:100%;max-height:75vh;border-radius:14px;border:3px solid var(--oro)}
+.visor figcaption{margin-top:.6rem;color:var(--rosa)}
+.visor .cerrar{top:-2.4rem;right:0;color:var(--nieve)}
+.final-caja{max-width:560px;text-align:center;font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.7;font-style:italic;animation:abrirCarta 1s ease}
+.final-caja .btn{margin-top:2rem;font-style:normal}
+.corazon{font-size:4.5rem;color:#e0405a;text-shadow:0 0 25px #e0405a;animation:latido 1.2s ease-in-out infinite;font-style:normal}
+@keyframes latido{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+
+/* Reproductor */
+.reproductor{position:fixed;right:1rem;bottom:1rem;z-index:15;display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem .45rem .45rem;
+  background:#0a1322d9;border:1px solid var(--oro);border-radius:30px;font-size:.8rem}
+.reproductor button{width:34px;height:34px;border-radius:50%;border:0;background:var(--vino);color:var(--nieve);cursor:pointer}
+.reproductor input{width:80px;accent-color:var(--oro)}
+
+@media (max-width:600px){:root{--escala:.62}.fila{gap:.4rem}.arbol::before{inset:0 -30px}.regalo{width:96px}.reproductor span{display:none}}
+@media (max-width:900px){.escena{grid-template-columns:1fr 1fr;gap:1.4rem}.arbol-zona{grid-column:1/-1;order:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
